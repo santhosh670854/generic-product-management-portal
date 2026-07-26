@@ -1,0 +1,107 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  ADMIN
+}
+
+enum InquiryStatus {
+  PENDING
+  CONTACTED
+  COMPLETED
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  role      UserRole @default(ADMIN)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Category {
+  id          Int       @id @default(autoincrement())
+  name        String    @unique
+  slug        String    @unique
+  description String?
+  image       String?
+  status      Boolean   @default(true)
+
+  products    Product[]
+
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Product {
+  id                     Int      @id @default(autoincrement())
+  name                   String
+  slug                   String   @unique
+  shortDescription       String?
+  description            String?
+  price                  Decimal  @db.Decimal(10, 2)
+  discount               Int      @default(0)
+  stock                  Int      @default(0)
+  featured               Boolean  @default(false)
+  customizationAvailable Boolean  @default(false)
+  material               String?
+  status                 Boolean  @default(true)
+  categoryId             Int?
+
+  category               Category? @relation(fields: [categoryId], references: [id])
+  images                 ProductImage[]
+  inquiries              Inquiry[]
+
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+
+  @@index([categoryId])
+}
+
+model ProductImage {
+  id        Int      @id @default(autoincrement())
+  imageUrl  String
+  productId Int
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([productId])
+}
+
+model Inquiry {
+  id           Int           @id @default(autoincrement())
+  customerName String
+  phone        String
+  email        String?
+  message      String
+  status       InquiryStatus @default(PENDING)
+  productId    Int
+  product      Product       @relation(fields: [productId], references: [id], onDelete: Cascade)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@index([productId])
+}
+
+model BusinessSettings {
+  id           Int      @id @default(autoincrement())
+  businessName String
+  logo         String?
+  phone        String?
+  email        String?
+  instagram    String?
+  whatsapp     String?
+  address      String?
+  about        String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
