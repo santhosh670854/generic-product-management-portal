@@ -1,0 +1,95 @@
+:root{
+  --brand-pink: #f4c7d6; /* pastel pink from design (adjusted) */
+  --brand-pink-600: #eaaec0;
+  --muted-gray: #9ca3af;
+  --card-bg: rgba(255,255,255,0.95);
+}
+
+.welcome-bg{
+  background-image: url('/assets/login-authentication.png');
+  background-size: cover;
+  background-position: center;
+}
+
+.login-modal-backdrop{
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(10px);
+  padding: 24px;
+}
+
+.login-modal-close{
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #111827;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+}
+
+.login-viewport{
+  min-height: 100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+
+.login-card{
+  width: 360px;
+  max-width: 92vw;
+  background: var(--card-bg);
+  border-radius: 28px;
+  padding: 22px;
+  box-shadow: 0 6px 24px rgba(16,24,40,0.12);
+  backdrop-filter: blur(6px);
+}
+
+.segmented{
+  display:flex;
+  gap:8px;
+  background: #f3f3f4;
+  padding:4px;
+  border-radius:999px;
+  width: fit-content;
+}
+.segmented button{border:none;padding:8px 14px;border-radius:999px;background:transparent;font-weight:600}
+.segmented .active{background:var(--card-bg);box-shadow:0 4px 12px rgba(0,0,0,0.08)}
+
+.title{font-family:'Playfair Display', Georgia, serif;font-size:24px;color:#111827;margin-top:8px}
+.subtitle{font-family:'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;color:var(--muted-gray);margin-bottom:12px}
+
+.input-row{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.input{display:flex;align-items:center;gap:8px;padding:12px;border-radius:12px;background:white;border:1px solid #e6e6e6}
+.input input{border:0;outline:none;font-family:'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;width:100%}
+.helper{font-size:12px;color:var(--muted-gray);margin-top:4px}
+
+.cta{display:block;width:100%;padding:14px;border-radius:999px;background:var(--brand-pink);color:#2b2b2b;font-weight:600;text-align:center;margin-top:14px}
+.guest{display:block;margin-top:12px;text-align:center;color:var(--muted-gray);font-size:14px}
+
+.admin-badge{width:44px;height:44px;border-radius:8px;background:var(--brand-pink);display:flex;align-items:center;justify-content:center;margin:0 auto}
+
+.fade-container{position:relative;min-height:260px}
+.fade-panel{position:absolute;inset:0;transition:opacity .35s ease, transform .35s ease}
+.fade-panel.hidden{opacity:0;transform:translateX(12px);pointer-events:none}
+.fade-panel.visible{opacity:1;transform:translateX(0)}
+
+.small-muted{font-size:12px;color:var(--muted-gray);text-align:center;margin-top:14px}
+
+/* mobile fine-tuning */
+@media (max-width:420px){
+  .login-card{padding:18px;border-radius:20px}
+  .title{font-size:20px}
+}

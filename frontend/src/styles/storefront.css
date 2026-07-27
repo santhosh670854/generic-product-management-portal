@@ -1,0 +1,41 @@
+:root{
+  --plum:#6f4356;
+  --pastel-pink:#f4c7d6;
+  --mint:#e6fbf3;
+  --muted:#9ca3af;
+}
+
+.product-grid{display:grid;grid-template-columns:repeat(1,minmax(0,1fr));gap:16px}
+.product-card{background:white;border:1px solid #ede9f3;border-radius:22px;overflow:hidden;box-shadow:0 12px 35px rgba(111,67,86,0.06)}
+.product-image{height:260px;background:#f6f6f6;display:block;width:100%;object-fit:cover}
+.badge{position:absolute;left:14px;top:14px;background:#7b5340;color:white;padding:7px 12px;border-radius:999px;font-size:11px;font-weight:700}
+.card-body{padding:18px}
+.maker{font-family:'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;color:var(--muted);font-size:13px}
+.price{color:#111827;font-weight:800;font-size:20px}
+.price-old{color:var(--muted);text-decoration:line-through;margin-left:10px;font-size:14px}
+.inquiry-btn{display:inline-flex;align-items:center;justify-content:center;width:100%;gap:8px;padding:12px 14px;border-radius:16px;border:1px solid #dff1e8;background:#f7fffb;color:#0f5132;font-weight:700}
+
+@media (min-width: 640px){
+  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+}
+
+@media (min-width: 1024px){
+  .product-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+}
+
+@media (min-width: 1280px){
+  .product-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+}
+
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 0}
+.chip{padding:8px 12px;border-radius:999px;background:#f3f3f4;color:#111827}
+.chip.active{background:var(--plum);color:white}
+
+.load-more{display:block;margin:18px auto;padding:10px 18px;border-radius:999px;border:1px solid #f0d7df}
+.shop-now{display:block;margin-top:12px;background:var(--pastel-pink);padding:16px;border-radius:999px;text-align:center;font-weight:700}
+
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;height:64px;background:#111827;color:#fff;display:flex;align-items:center;justify-content:space-around}
+.bottom-nav .tab{display:flex;flex-direction:column;align-items:center;font-size:12px}
+.floating-filter{position:fixed;right:20px;bottom:80px;background:var(--plum);color:white;width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center}
+
+.sidebar .text-plum{color:var(--plum)}
