@@ -23,10 +23,9 @@ class AuthService {
       throw error;
     }
 
-    const passwordValid = await this.comparePassword(password, user.password).catch(() => false);
-    const plainTextMatch = user.password === password;
+    const passwordValid = await this.comparePassword(password, user.password);
 
-    if (!passwordValid && !plainTextMatch) {
+    if (!passwordValid) {
       const error = new Error('Invalid credentials');
       error.statusCode = 401;
       throw error;
@@ -36,13 +35,6 @@ class AuthService {
       const error = new Error('Only admins can access this portal');
       error.statusCode = 403;
       throw error;
-    }
-
-    if (plainTextMatch && !passwordValid) {
-      await prisma.user.update({
-        where: { id: user.id },
-        data: { password: await this.hashPassword(password) },
-      });
     }
 
     const token = jwt.sign(

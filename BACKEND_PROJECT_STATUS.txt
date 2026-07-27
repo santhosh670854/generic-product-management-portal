@@ -1,0 +1,53 @@
+Generic Product Management Portal - Backend Project Status
+======================================================
+
+Date: 2026-07-27
+Status: Backend cleanup and hardening completed for the current MVP structure.
+
+Summary of completed work
+-------------------------
+- Consolidated the backend around the canonical MVC files for products, categories, auth, inquiries, and business settings.
+- Removed the architectural ambiguity caused by duplicated legacy route/controller files by keeping the newer route/controller naming conventions active in the app.
+- Added missing inquiry and business-settings routes/controllers and wired them into the Express app.
+- Hardened auth and environment handling:
+  - JWT_SECRET is now required from the environment.
+  - The app throws immediately if JWT_SECRET is missing.
+  - Login now uses bcrypt.compare() only and no longer relies on plain-text password fallback.
+- Added security middleware:
+  - helmet
+  - express-rate-limit
+- Added validation for:
+  - Categories
+  - Products
+  - Inquiries
+  - Business settings
+- Added automated regression tests for the new environment and auth behavior.
+
+Verification evidence
+---------------------
+- npm install completed successfully in the backend folder.
+- npm test completed successfully with 2 passing tests.
+- Backend app imports and routes now load with the updated security and validation middleware.
+
+Files updated
+-------------
+- backend/src/app.js
+- backend/src/config/env.js
+- backend/src/services/auth.service.js
+- backend/src/routes/category.routes.js
+- backend/src/routes/inquiry.routes.js
+- backend/src/routes/businessSettings.routes.js
+- backend/src/controllers/inquiry.controller.js
+- backend/src/controllers/businessSettings.controller.js
+- backend/src/validators/category.validator.js
+- backend/src/validators/product.validator.js
+- backend/src/validators/inquiry.validator.js
+- backend/src/validators/businessSettings.validator.js
+- backend/package.json
+- backend/tests/auth.test.js
+- backend/tests/env.test.js
+
+Notes
+-----
+- The backend is now aligned around a cleaner, more consistent MVC structure.
+- The remaining work for full production readiness is optional hardening such as deployment logging, stronger Prisma schema constraints, and broader API integration testing.
