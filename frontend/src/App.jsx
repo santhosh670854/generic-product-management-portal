@@ -7,6 +7,7 @@ import ProductDetail from './pages/ProductDetail';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import Storefront from './pages/Storefront';
+import WelcomePage from './pages/WelcomePage';
 import AdminLogin from './pages/AdminLogin';
 import AdminDashboard from './pages/AdminDashboard';
 import ProductsAdminPage from './pages/admin/ProductsAdminPage';
@@ -30,7 +31,7 @@ function App() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/shop" element={<Storefront />} />
-          <Route path="/welcome" element={<Storefront showLogin />} />
+          <Route path="/welcome" element={<WelcomePage />} />
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin" element={<RequireAuth><AdminDashboard /></RequireAuth>} />
           <Route path="/admin/products" element={<RequireAuth><ProductsAdminPage /></RequireAuth>} />

@@ -76,8 +76,16 @@ export default function TopBar() {
         </form>
 
         <div className="flex items-center gap-3">
-          <button onClick={onProfile} className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-900 hover:bg-slate-50">
-            {token ? user?.name?.split(' ')[0] || 'Profile' : 'Sign in'}
+          <button onClick={onProfile} className="relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-full border border-slate-200 bg-white shadow-sm">
+            {token ? (
+              <img
+                src={user?.avatar || '/assets/profile-avatar.png'}
+                alt={user?.name || 'Profile'}
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              <span className="text-lg">👤</span>
+            )}
           </button>
           <div className="rounded-full border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700">🇮🇳</div>
           <button aria-label="saved"><Icon>♡</Icon></button>

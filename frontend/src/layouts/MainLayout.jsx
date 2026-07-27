@@ -7,7 +7,7 @@ import { useLocation } from 'react-router-dom';
 
 function MainLayout({ children }) {
   const location = useLocation();
-  const authRoutes = ['/admin/login'];
+  const authRoutes = ['/admin/login', '/welcome'];
   const isAuthPage = authRoutes.includes(location.pathname);
 
   return (

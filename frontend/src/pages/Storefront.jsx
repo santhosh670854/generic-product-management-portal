@@ -92,14 +92,6 @@ export default function Storefront({ showLogin = false }) {
           </div>
           <div className="footer-copy">© 2024 Handmade Craft Portal. All rights reserved.</div>
         </div>
-
-        <div className="floating-filter">⚙</div>
-        <div className="bottom-nav">
-          <div className="tab"><span>🏠</span><span>Home</span></div>
-          <div className="tab"><span>▢</span><span>Shop</span></div>
-          <div className="tab"><span>♡</span><span>Saved</span></div>
-          <div className="tab"><span>👤</span><span>Profile</span></div>
-        </div>
       </div>
 
       <WelcomeLogin open={loginOpen} onClose={handleCloseLogin} onGuestEnter={handleGuestEntry} />

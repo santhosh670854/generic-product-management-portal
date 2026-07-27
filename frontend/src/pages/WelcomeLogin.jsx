@@ -30,7 +30,7 @@ function IconLock() {
   );
 }
 
-export default function WelcomeLogin({ open = false, onClose, onGuestEnter }) {
+export default function WelcomeLogin({ open = false, pageMode = false, onClose, onGuestEnter }) {
   const [mode, setMode] = useState('user');
   const [userForm, setUserForm] = useState({ email: '', phone: '' });
   const [adminForm, setAdminForm] = useState({ username: '', password: '', remember: false });
@@ -40,7 +40,11 @@ export default function WelcomeLogin({ open = false, onClose, onGuestEnter }) {
   const navigate = useNavigate();
   const auth = useAuth();
 
-  if (!open) return null;
+  if (!pageMode && !open) return null;
+
+  const handleGuestEntry = () => {
+    onGuestEnter?.();
+  };
 
   const handleUserLogin = async (e) => {
     e.preventDefault();
@@ -84,12 +88,13 @@ export default function WelcomeLogin({ open = false, onClose, onGuestEnter }) {
     }
   };
 
-  return (
-    <div className="login-modal-backdrop" onClick={onClose}>
-      <div className="login-card" onClick={(e) => e.stopPropagation()}>
-        <button type="button" className="login-modal-close" onClick={onClose} aria-label="Close login overlay">
-          ×
-        </button>
+  const loginCard = (
+    <div className="login-card" onClick={(e) => e.stopPropagation()}>
+        {!pageMode && (
+          <button type="button" className="login-modal-close" onClick={onClose} aria-label="Close login overlay">
+            ×
+          </button>
+        )}
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
           <div style={{ height: 6 }} />
           <div className="segmented" role="tablist" aria-label="Access toggle">
@@ -175,11 +180,22 @@ export default function WelcomeLogin({ open = false, onClose, onGuestEnter }) {
             </form>
           </div>
         </div>
+
+        <div className="guest" style={{ cursor: 'pointer' }} onClick={handleGuestEntry}>
+          Browse Store as Guest →
+        </div>
+        <div className="small-muted" style={{ marginTop: 18 }}>© 2024 Handmade Craft Portal. All rights reserved.</div>
       </div>
-      <div className="guest" style={{ cursor: 'pointer' }} onClick={handleGuestEntry}>
-        Browse Store as Guest →
-      </div>
-      <div className="small-muted" style={{ marginTop: 18 }}>© 2024 Handmade Craft Portal. All rights reserved.</div>
+    );
+
+  if (pageMode) {
+    return <div className="login-page-card-wrapper">{loginCard}</div>;
+  }
+
+  return (
+    <div className="login-modal-backdrop" onClick={onClose}>
+      {loginCard}
     </div>
   );
 }
+
