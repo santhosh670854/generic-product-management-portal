@@ -7,9 +7,7 @@ function CategorySection() {
     <section className="mt-8">
       <div className="mb-4 flex items-center justify-between">
         <h2 className="text-xl font-semibold text-slate-900">Browse Categories</h2>
-        <a href="/categories" className="text-sm font-medium text-blue-600 hover:text-blue-700">
-          View all
-        </a>
+        <p className="text-sm text-slate-500">Use the header category filter to refine results.</p>
       </div>
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {loading

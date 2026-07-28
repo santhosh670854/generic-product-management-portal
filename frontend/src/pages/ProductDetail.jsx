@@ -37,6 +37,16 @@ export default function ProductDetail() {
 
     fetchProduct();
 
+    // read saved state from localStorage when component mounts
+    try {
+      const likes = JSON.parse(window.localStorage.getItem('likes') || '[]');
+      const id = slug;
+      const exists = likes.some((p) => (p.slug || p.id || p.name) === id || (p.slug && p.slug === id));
+      setSaved(Boolean(exists));
+    } catch {
+      setSaved(false);
+    }
+
     return () => {
       cancelled = true;
     };
@@ -71,7 +81,25 @@ export default function ProductDetail() {
               <img src={images[activeImage]} alt={product.name} className="w-full rounded-[24px] object-cover" />
               <button
                 type="button"
-                onClick={() => setSaved((prev) => !prev)}
+                onClick={() => {
+                  // toggle saved in localStorage
+                  try {
+                    const key = 'likes';
+                    const current = JSON.parse(window.localStorage.getItem(key) || '[]');
+                    const id = product.slug || product.id || product.name || slug;
+                    const exists = current.find((p) => (p.slug || p.id || p.name) === id || (p.slug && p.slug === id));
+                    let next;
+                    if (exists) {
+                      next = current.filter((p) => (p.slug || p.id || p.name) !== id && (p.slug !== id));
+                    } else {
+                      next = [...current, product];
+                    }
+                    window.localStorage.setItem(key, JSON.stringify(next));
+                    setSaved(!exists);
+                  } catch (err) {
+                    console.error(err);
+                  }
+                }}
                 className="absolute right-4 top-4 rounded-full bg-white p-3 shadow-lg"
                 aria-label="Toggle favorite"
               >
@@ -148,7 +176,28 @@ export default function ProductDetail() {
                 >
                   Inquire via WhatsApp
                 </a>
-                <button type="button" className="block w-full rounded-full bg-plum px-5 py-4 text-sm font-semibold text-white">
+                <button
+                  type="button"
+                  onClick={() => {
+                    try {
+                      const key = 'cart';
+                      const current = JSON.parse(window.localStorage.getItem(key) || '[]');
+                      const id = product.slug || product.id || product.name || slug;
+                      const found = current.find((i) => (i.slug || i.id || i.name) === id || (i.slug && i.slug === id));
+                      let next;
+                      if (found) {
+                        next = current.map((i) => ((i.slug || i.id || i.name) === id || (i.slug === id)) ? { ...i, qty: (i.qty || 1) + 1 } : i);
+                      } else {
+                        next = [...current, { ...product, qty: 1 }];
+                      }
+                      window.localStorage.setItem(key, JSON.stringify(next));
+                      // reflect cart change visually could be handled elsewhere
+                    } catch (err) {
+                      console.error(err);
+                    }
+                  }}
+                  className="block w-full rounded-full bg-plum px-5 py-4 text-sm font-semibold text-white"
+                >
                   Add to Cart
                 </button>
                 <button type="button" className="block w-full rounded-full border border-plum px-5 py-4 text-sm font-semibold text-plum">

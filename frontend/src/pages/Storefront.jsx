@@ -29,6 +29,7 @@ export default function Storefront({ showLogin = false }) {
   const categoryQuery = searchParams.get('category') || 'all';
 
   const { products, loading, error } = useProducts({ search: searchQuery || undefined, category: categoryQuery !== 'all' ? categoryQuery : undefined });
+  const [sortBy, setSortBy] = useState('relevance');
 
   useEffect(() => {
     setLoginOpen(showLogin || location.pathname === '/welcome');
@@ -56,12 +57,29 @@ export default function Storefront({ showLogin = false }) {
     navigate(`/shop?${params.toString()}`);
   };
 
-  const productList = products.length ? products : defaultProducts;
+  const sortedProducts = [...(products.length ? products : defaultProducts)].sort((a, b) => {
+    if (sortBy === 'lowest') {
+      const aPrice = Number(a.price.replace(/[^0-9]/g, ''));
+      const bPrice = Number(b.price.replace(/[^0-9]/g, ''));
+      return aPrice - bPrice;
+    }
+    if (sortBy === 'highest') {
+      const aPrice = Number(a.price.replace(/[^0-9]/g, ''));
+      const bPrice = Number(b.price.replace(/[^0-9]/g, ''));
+      return bPrice - aPrice;
+    }
+    if (sortBy === 'recent') {
+      const aDate = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+      const bDate = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+      return bDate - aDate;
+    }
+    return 0;
+  });
 
   return (
     <div className="relative">
       <div className="flex-1">
-        <div className="mt-4">
+        <div className="mt-4 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="chips">
             {categoryMap.map((item) => (
               <button
@@ -74,11 +92,24 @@ export default function Storefront({ showLogin = false }) {
               </button>
             ))}
           </div>
-          {loading && <div className="text-sm text-slate-500 mt-6">Loading products...</div>}
-          {error && <div className="text-sm text-rose-500 mt-6">{error}</div>}
-          <div className="mt-6">
-            <ProductGrid products={productList} />
+          <div className="flex flex-shrink-0 items-center gap-3 rounded-full border border-slate-200 bg-white px-4 py-2 shadow-sm">
+            <span className="text-sm text-slate-500">Sort by</span>
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              className="rounded-full border-none bg-transparent pr-6 text-sm font-semibold text-slate-900 outline-none"
+            >
+              <option value="relevance">Relevance</option>
+              <option value="lowest">Lowest Price</option>
+              <option value="highest">Highest Price</option>
+              <option value="recent">Most Recent</option>
+            </select>
           </div>
+        </div>
+        {loading && <div className="text-sm text-slate-500 mt-6">Loading products...</div>}
+        {error && <div className="text-sm text-rose-500 mt-6">{error}</div>}
+        <div className="mt-6">
+          <ProductGrid products={sortedProducts} />
         </div>
 
         <div className="hero-footer">

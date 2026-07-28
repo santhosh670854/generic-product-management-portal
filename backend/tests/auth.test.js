@@ -13,3 +13,13 @@ test('hashPassword and comparePassword work for admin credentials', async () => 
   assert.equal(await authService.comparePassword(password, hash), true);
   assert.equal(await authService.comparePassword('wrong-password', hash), false);
 });
+
+test('validateRegistrationPayload normalizes and validates new user data', () => {
+  assert.throws(() => authService.validateRegistrationPayload({ name: '', email: '', password: 'short' }), /Name, email and password are required/);
+
+  const payload = authService.validateRegistrationPayload({ name: ' Jane ', email: ' JANE@EXAMPLE.com ', password: 'StrongPass123!' });
+
+  assert.equal(payload.name, 'Jane');
+  assert.equal(payload.email, 'jane@example.com');
+  assert.equal(payload.password, 'StrongPass123!');
+});

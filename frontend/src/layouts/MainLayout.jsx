@@ -7,11 +7,11 @@ import { useLocation } from 'react-router-dom';
 
 function MainLayout({ children }) {
   const location = useLocation();
-  const authRoutes = ['/admin/login', '/welcome'];
+  const authRoutes = ['/admin/login', '/welcome', '/login', '/register'];
   const isAuthPage = authRoutes.includes(location.pathname);
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800">
+    <div className="min-h-screen text-slate-800">
       {isAuthPage ? (
         <main className="min-h-screen">{children}</main>
       ) : (

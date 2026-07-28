@@ -2,10 +2,10 @@ import React from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
-function RequireAuth({ children }) {
+function RequireAuth({ children, redirectTo = '/admin/login' }) {
   const { token } = useAuth() || {};
   if (!token) {
-    return <Navigate to="/admin/login" replace />;
+    return <Navigate to={redirectTo} replace />;
   }
   return children;
 }

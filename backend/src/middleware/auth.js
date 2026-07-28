@@ -13,8 +13,9 @@ const authMiddleware = (req, res, next) => {
 
   try {
     const decoded = jwt.verify(token, env.jwtSecret);
+    const isProfileRoute = req.path === '/profile' || req.path === '/me';
 
-    if (decoded.role !== 'ADMIN') {
+    if (decoded.role !== 'ADMIN' && !isProfileRoute) {
       return errorResponse(res, 403, 'Admin access required');
     }
 

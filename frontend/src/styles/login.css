@@ -11,6 +11,15 @@
   background-position: center;
 }
 
+.login-page,
+.login-page-card-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
 .login-modal-backdrop{
   position: fixed;
   inset: 0;
@@ -48,8 +57,8 @@
 }
 
 .login-card{
-  width: 360px;
-  max-width: 92vw;
+  width: min(92vw, 420px);
+  max-width: 100%;
   background: var(--card-bg);
   border-radius: 28px;
   padding: 22px;

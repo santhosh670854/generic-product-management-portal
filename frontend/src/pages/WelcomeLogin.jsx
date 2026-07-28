@@ -30,9 +30,9 @@ function IconLock() {
   );
 }
 
-export default function WelcomeLogin({ open = false, pageMode = false, onClose, onGuestEnter }) {
+export default function WelcomeLogin({ open = false, pageMode = false, onClose, onGuestEnter, infoMessage }) {
   const [mode, setMode] = useState('user');
-  const [userForm, setUserForm] = useState({ email: '', phone: '' });
+  const [userForm, setUserForm] = useState({ email: '', password: '' });
   const [adminForm, setAdminForm] = useState({ username: '', password: '', remember: false });
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -52,11 +52,12 @@ export default function WelcomeLogin({ open = false, pageMode = false, onClose, 
     setLoading(true);
 
     try {
-      const res = await authLogin({ email: userForm.email, phone: userForm.phone });
+      const res = await authLogin({ email: userForm.email, password: userForm.password });
       const token = res.data?.token || res.data?.data?.token || res.token;
+      const profile = res.data?.user || res.data?.data?.user || res.user;
 
       if (token) {
-        auth.login(token);
+        auth.login(token, profile);
         setLoading(false);
         onClose?.();
         navigate('/');
@@ -75,9 +76,10 @@ export default function WelcomeLogin({ open = false, pageMode = false, onClose, 
     try {
       const res = await authLogin({ email: adminForm.username, password: adminForm.password }, undefined, true);
       const token = res.data?.token || res.data?.data?.token || res.token;
+      const profile = res.data?.user || res.data?.data?.user || res.user;
 
       if (token) {
-        auth.login(token);
+        auth.login(token, profile);
         setLoading(false);
         onClose?.();
         navigate('/admin');
@@ -111,20 +113,33 @@ export default function WelcomeLogin({ open = false, pageMode = false, onClose, 
 
         <div className="fade-container">
           <div className={`fade-panel ${mode === 'user' ? 'visible' : 'hidden'}`}>
-            <div className="input-row">
+            <form className="input-row" onSubmit={handleUserLogin}>
               <label className="input">
                 <IconPerson />
-                <input placeholder="e.g. artisan@craft.com" value={userForm.email} onChange={(e) => setUserForm({ ...userForm, email: e.target.value })} />
+                <input placeholder="Enter your email" value={userForm.email} onChange={(e) => setUserForm({ ...userForm, email: e.target.value })} />
               </label>
               <label className="input">
-                <IconPhone />
-                <input placeholder="+1 (555) 000-0000" value={userForm.phone} onChange={(e) => setUserForm({ ...userForm, phone: e.target.value })} />
+                <IconLock />
+                <input type={showPassword ? 'text' : 'password'} placeholder="Enter your password" value={userForm.password} onChange={(e) => setUserForm({ ...userForm, password: e.target.value })} />
+                <button type="button" onClick={() => setShowPassword((s) => !s)} style={{ border: 0, background: 'transparent' }} aria-label="Toggle password visibility">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" stroke="#9ca3af" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+                    <circle cx="12" cy="12" r="3" stroke="#9ca3af" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </button>
               </label>
-              <div className="helper">Optional: For order updates via WhatsApp</div>
-              <button type="button" className="cta" onClick={handleGuestEntry}>
-                Enter Storefront as User
+              {infoMessage && <div className="helper" style={{ color: '#157a4d', textAlign: 'center' }}>{infoMessage}</div>}
+              {error && <div className="small-muted" style={{ color: '#df4444' }}>{error}</div>}
+              <button type="submit" className="cta">
+                {loading ? 'Signing in…' : 'Sign in to your account'}
               </button>
-            </div>
+              <div className="helper" style={{ textAlign: 'center' }}>
+                New here?{' '}
+                <button type="button" onClick={() => navigate('/register')} style={{ color: '#c26f97', fontWeight: 600, background: 'transparent', border: 'none', cursor: 'pointer' }}>
+                  Create an account
+                </button>
+              </div>
+            </form>
           </div>
 
           <div className={`fade-panel ${mode === 'admin' ? 'visible' : 'hidden'}`}>

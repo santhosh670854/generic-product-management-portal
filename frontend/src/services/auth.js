@@ -3,7 +3,7 @@ import api from './api';
 const TOKEN_KEY = 'handmade_craft_token';
 
 export async function login(emailOrPayload, password, admin = false) {
-  const endpoint = '/v1/auth/login';
+  const endpoint = '/auth/login';
   const payload = typeof emailOrPayload === 'string'
     ? { email: emailOrPayload, password }
     : emailOrPayload;
@@ -18,6 +18,11 @@ export async function login(emailOrPayload, password, admin = false) {
     localStorage.setItem(TOKEN_KEY, token);
     api.defaults.headers.common.Authorization = `Bearer ${token}`;
   }
+  return res.data;
+}
+
+export async function register(payload) {
+  const res = await api.post('/auth/register', payload);
   return res.data;
 }
 
