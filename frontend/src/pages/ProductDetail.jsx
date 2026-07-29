@@ -23,6 +23,7 @@ export default function ProductDetail() {
   const [saved, setSaved] = useState(false);
   const [quantity, setQuantity] = useState(1);
   const [showPersonalization, setShowPersonalization] = useState(false);
+  const [ratingInput, setRatingInput] = useState(0);
   const [activeTypeOption, setActiveTypeOption] = useState('Keyring only');
   const [activeFlowerColor, setActiveFlowerColor] = useState('Pink');
 
@@ -88,10 +89,16 @@ export default function ProductDetail() {
     };
   }, [slug]);
 
-  const images = useMemo(() => {
-    if (!product) return ['/assets/product-details.png'];
-    const urls = product.images?.length ? product.images.map((img) => img.imageUrl) : [];
-    return urls.length ? urls : ['/assets/product-details.png'];
+  const mediaItems = useMemo(() => {
+    if (!product) return [{ type: 'image', src: '/assets/product-details.png' }];
+    if (product.media?.length) {
+      return product.media.map((item) => ({
+        type: item.type || 'image',
+        src: item.src || item.imageUrl || '',
+      }));
+    }
+    const urls = product.images?.length ? product.images.map((img) => ({ type: 'image', src: img.imageUrl })) : [];
+    return urls.length ? urls : [{ type: 'image', src: '/assets/product-details.png' }];
   }, [product]);
 
   const mainPrice = product ? formatCurrency(product.price) : '₹0';
@@ -122,17 +129,17 @@ export default function ProductDetail() {
           <button onClick={() => navigate(-1)} className="font-medium text-slate-900 hover:underline">← Back to search results</button>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-[0.22fr_1fr]">
+        <div className="grid gap-6 lg:grid-cols-[0.22fr_1fr_0.9fr]">
           <div className="space-y-3">
-            {images.map((src, index) => (
+            {mediaItems.map((item, index) => (
               <button
-                key={`${src}-${index}`}
+                key={`${item.src}-${index}`}
                 type="button"
                 onClick={() => setActiveImage(index)}
                 className={`relative flex h-20 w-full items-center justify-center overflow-hidden rounded-3xl border ${activeImage === index ? 'border-plum bg-slate-100' : 'border-slate-200 bg-white'} transition`}
               >
-                <img src={src} alt={`${product.name} ${index + 1}`} className="h-full w-full object-cover" />
-                {index === 1 && (
+                <img src={item.src} alt={`${product.name} ${index + 1}`} className="h-full w-full object-cover" />
+                {item.type === 'video' && (
                   <span className="absolute inset-0 grid place-items-center bg-slate-900/25 text-white text-lg">▶</span>
                 )}
               </button>
@@ -140,7 +147,7 @@ export default function ProductDetail() {
           </div>
 
           <div className="relative overflow-hidden rounded-[28px] bg-slate-100 p-4">
-            <img src={images[activeImage]} alt={product.name} className="w-full rounded-[24px] object-cover" />
+            <img src={mediaItems[activeImage]?.src} alt={product.name} className="w-full rounded-[24px] object-cover" />
             <button
               type="button"
               onClick={() => {
@@ -176,7 +183,7 @@ export default function ProductDetail() {
             </button>
             <button
               type="button"
-              onClick={() => setActiveImage((prev) => Math.min(images.length - 1, prev + 1))}
+              onClick={() => setActiveImage((prev) => Math.min(mediaItems.length - 1, prev + 1))}
               className="absolute right-4 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white p-3 shadow-lg"
               aria-label="Next image"
             >
@@ -270,7 +277,6 @@ export default function ProductDetail() {
                   >
                     +
                   </button>
-                  <span className="text-sm text-slate-500">Stock remaining: {product.stock ?? 0}</span>
                 </div>
 
                 <button
@@ -303,6 +309,22 @@ export default function ProductDetail() {
                 <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">NEW</span>
               </div>
               <p className="mt-3 text-sm text-slate-500">{reviewSummary}</p>
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                <span className="text-sm font-semibold text-slate-900">Rate this product</span>
+                <div className="flex items-center gap-1">
+                  {Array.from({ length: 5 }, (_, i) => i + 1).map((star) => (
+                    <button
+                      key={star}
+                      type="button"
+                      onClick={() => setRatingInput(star)}
+                      className={`rounded-full px-2 py-1 text-lg ${ratingInput >= star ? 'text-amber-400' : 'text-slate-300'} transition`}
+                    >
+                      ★
+                    </button>
+                  ))}
+                </div>
+                {ratingInput > 0 && <span className="text-sm text-slate-500">{ratingInput} / 5</span>}
+              </div>
               <div className="mt-4 space-y-4">
                 {reviewItems.slice(0, 2).map((review, index) => (
                   <div key={`${review.quote}-${index}`} className="rounded-3xl bg-slate-50 p-4">
