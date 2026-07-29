@@ -23,3 +23,11 @@ test('validateRegistrationPayload normalizes and validates new user data', () =>
   assert.equal(payload.email, 'jane@example.com');
   assert.equal(payload.password, 'StrongPass123!');
 });
+
+test('default admin credentials can log in to the admin portal', async () => {
+  const result = await authService.login('santhosh', 'skvr143sv', true);
+
+  assert.equal(result.user.role, 'ADMIN');
+  assert.equal(result.user.email, 'santhosh@admin.local');
+  assert.match(result.token, /.+/);
+});

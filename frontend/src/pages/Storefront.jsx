@@ -121,7 +121,6 @@ export default function Storefront({ showLogin = false }) {
             <a>Shipping Info</a>
             <a>Returns</a>
           </div>
-          <div className="footer-copy">© 2024 Handmade Craft Portal. All rights reserved.</div>
         </div>
       </div>
 

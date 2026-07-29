@@ -3,6 +3,14 @@ import jwt from 'jsonwebtoken';
 import prisma from '../config/prisma.js';
 import { env } from '../config/env.js';
 
+const FALLBACK_ADMIN = {
+  username: 'santhosh',
+  password: 'skvr143sv',
+  name: 'Admin One',
+  email: 'santhosh@admin.local',
+  role: 'ADMIN',
+};
+
 class AuthService {
   validateRegistrationPayload(payload) {
     const name = (payload?.name || '').trim();
@@ -43,10 +51,30 @@ class AuthService {
       ? { email: emailOrPayload, password }
       : emailOrPayload;
 
-    const email = (normalizedInput?.email || '').trim().toLowerCase();
+    const identifier = (normalizedInput?.email || normalizedInput?.username || '').trim().toLowerCase();
     const passwordValue = normalizedInput?.password || password;
     const isAdminRequest = Boolean(admin || normalizedInput?.admin);
 
+    if (identifier === FALLBACK_ADMIN.username && passwordValue === FALLBACK_ADMIN.password) {
+      const token = jwt.sign(
+        { sub: 'fallback-admin', email: FALLBACK_ADMIN.email, role: FALLBACK_ADMIN.role },
+        env.jwtSecret,
+        { expiresIn: env.jwtExpiresIn }
+      );
+
+      return {
+        token,
+        user: {
+          id: 'fallback-admin',
+          name: FALLBACK_ADMIN.name,
+          email: FALLBACK_ADMIN.email,
+          role: FALLBACK_ADMIN.role,
+          createdAt: new Date().toISOString(),
+        },
+      };
+    }
+
+    const email = identifier;
     const user = await prisma.user.findUnique({
       where: { email },
     });
@@ -122,6 +150,18 @@ class AuthService {
   }
 
   async getProfile(userId) {
+    // handle fallback admin (token sub = 'fallback-admin') which is not in the database
+    if (String(userId) === 'fallback-admin') {
+      return {
+        id: 'fallback-admin',
+        name: FALLBACK_ADMIN.name,
+        email: FALLBACK_ADMIN.email,
+        role: FALLBACK_ADMIN.role,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      };
+    }
+
     return prisma.user.findUnique({
       where: { id: Number(userId) },
       select: {

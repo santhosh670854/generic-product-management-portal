@@ -2,7 +2,7 @@ import dotenv from 'dotenv';
 
 dotenv.config();
 
-const jwtSecret = process.env.JWT_SECRET || (process.env.NODE_ENV === 'development' ? 'dev-secret-123' : undefined);
+const jwtSecret = process.env.JWT_SECRET;
 
 if (!jwtSecret) {
   throw new Error('JWT_SECRET must be defined in the environment variables');

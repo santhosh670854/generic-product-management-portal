@@ -4,13 +4,14 @@ import { successResponse, errorResponse } from '../utils/response.js';
 class AuthController {
   async login(req, res, next) {
     try {
-      const { email, password, admin } = req.body;
+      const { email, username, password, admin } = req.body;
+      const loginIdentifier = email || username;
 
-      if (!email || !password) {
-        return errorResponse(res, 400, 'Email and password are required');
+      if (!loginIdentifier || !password) {
+        return errorResponse(res, 400, 'Email/username and password are required');
       }
 
-      const result = await authService.login(email, password, admin);
+      const result = await authService.login({ email: loginIdentifier, password, admin });
       return successResponse(res, 200, 'Login successful', result);
     } catch (error) {
       next(error);
